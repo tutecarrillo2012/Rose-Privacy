@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidad — Rose (Rose League Bot)</title>
+  <!-- Fuente Inter para una lectura técnica y legal clara -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            rosebrand: {
+              DEFAULT: '#e53935',
+              hover: '#c62828',
+              soft: 'rgba(229, 57, 53, 0.12)',
+              border: 'rgba(229, 57, 53, 0.32)',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Estilos base y scrollbar elegante en tema oscuro cómodo */
+    body {
+      background-color: #0b0d12;
+      color: #e6e9ef;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #0f1219;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #262c3a;
+      border-radius: 9999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #e53935;
+    }
+
+    /* Resaltado suave al navegar a una sección */
+    section[id],
+    article[id] {
+      scroll-margin-top: 5.5rem;
+    }
+
+    .nav-link.active {
+      background-color: rgba(229, 57, 53, 0.14);
+      color: #ffffff;
+      border-left-color: #e53935;
+    }
+
+    /* Toast de notificación no intrusivo */
+    #toast-box {
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    @media print {
+      header,
+      aside,
+      #copy-link-btn,
+      #print-btn,
+      #toast-box {
+        display: none !important;
+      }
+
+      body {
+        background-color: #ffffff !important;
+        color: #111827 !important;
+      }
+
+      article {
+        border-color: #d1d5db !important;
+        background-color: #ffffff !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#e53935]/30 selection:text-white">
+
+  <!-- Barra superior fija -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#0b0d12]/90 backdrop-blur-md">
+    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
+      <!-- Marca y título -->
+      <div class="flex items-center gap-3 min-w-0">
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Abrir índice de secciones"
+          class="inline-flex items-center justify-center rounded-lg border border-white/10 bg-white/5 p-2 text-slate-200 hover:border-[#e53935]/50 hover:bg-[#e53935]/10 hover:text-white lg:hidden transition cursor-pointer"
+        >
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+
+        <a href="#top" class="flex items-center gap-2.5 min-w-0 group">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#e53935]/15 border border-[#e53935]/40 text-lg shadow-sm group-hover:scale-105 transition">
+            🌹
+          </span>
+          <div class="truncate">
+            <div class="flex items-center gap-2">
+              <span class="font-bold tracking-tight text-white text-base sm:text-lg">Rose</span>
+              <span class="rounded-md bg-[#e53935]/15 border border-[#e53935]/30 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-[#ff6b68]">
+                Privacidad
+              </span>
+            </div>
+            <p class="text-xs text-slate-400 truncate hidden sm:block">Rose League Bot • Política de Privacidad</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Enlace a Términos y acciones rápidas -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <a
+          href="index.html"
+          title="Ir a los Términos y Condiciones"
+          class="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs sm:text-sm font-medium text-slate-200 hover:border-[#e53935]/50 hover:bg-[#e53935]/10 hover:text-white transition"
+        >
+          <svg class="h-4 w-4 text-[#ff6b68]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span>Términos</span>
+        </a>
+
+        <button
+          id="copy-link-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs sm:text-sm font-medium text-slate-200 hover:border-[#e53935]/50 hover:bg-[#e53935]/10 hover:text-white transition cursor-pointer"
+        >
+          <svg class="h-4 w-4 text-[#e53935]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <span class="hidden md:inline">Copiar enlace</span>
+        </button>
+
+        <button
+          id="print-btn"
+          type="button"
+          class="hidden sm:inline-flex items-center gap-1.5 rounded-lg bg-[#e53935] px-3.5 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-[#c62828] transition shadow-sm shadow-[#e53935]/25 cursor-pointer"
+        >
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          <span>Imprimir</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Encabezado principal del documento -->
+  <section id="top" class="border-b border-white/10 bg-gradient-to-b from-[#141822] to-[#0b0d12]">
+    <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 rounded-full border border-[#e53935]/35 bg-[#e53935]/10 px-3.5 py-1 text-xs font-medium text-[#ff7976] mb-4">
+          <span>🌹</span>
+          <span>Rose League Bot • Privacidad y Tratamiento de Datos</span>
+        </div>
+
+        <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
+          Política de Privacidad
+        </h1>
+
+        <p class="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">
+          Esta Política de Privacidad explica cómo el bot de Discord <strong class="text-white font-semibold">Rose</strong> (<span class="text-slate-200 font-medium">Rose League Bot</span>), construido con <code class="rounded bg-white/10 px-1.5 py-0.5 text-xs sm:text-sm text-[#ff8a87]">discord.js v14</code> y Node.js, maneja la información durante la ejecución de sus comandos de barra, menús desplegables, botones y canales de tickets en servidores de Discord.
+        </p>
+
+        <!-- Nota aclaratoria breve de documento informativo -->
+        <div class="mt-5 rounded-xl border border-amber-400/30 bg-amber-500/10 px-4 py-3 text-xs sm:text-sm text-amber-100/90 leading-relaxed">
+          <strong class="font-semibold text-amber-200">Nota informativa:</strong> Este documento es una plantilla informativa redactada para describir el funcionamiento técnico de Rose en una comunidad o liga de Discord y no constituye asesoría legal formal. Consultá los <a href="index.html" class="underline decoration-amber-300/70 hover:text-white font-medium">Términos y Condiciones</a> para conocer las reglas generales de uso.
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-400">
+          <div class="flex items-center gap-2">
+            <span class="h-2 w-2 rounded-full bg-[#e53935]"></span>
+            <span>Última actualización: <strong class="text-slate-200 font-medium">8 de diciembre de 2026</strong></span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+            <span>Arquitectura: <strong class="text-slate-200 font-medium">discord.js v14 • Sin base de datos</strong></span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="h-2 w-2 rounded-full bg-sky-400"></span>
+            <span>Intents activos: <strong class="text-slate-200 font-medium">GatewayIntentBits.Guilds</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contenedor principal con barra lateral de índice y contenido de privacidad -->
+  <div class="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
+    <div class="lg:grid lg:grid-cols-12 lg:gap-10">
+
+      <!-- Overlay móvil para índice lateral -->
+      <div
+        id="mobile-drawer-backdrop"
+        class="fixed inset-0 z-40 hidden bg-black/70 backdrop-blur-xs lg:hidden"
+      ></div>
+
+      <!-- Barra lateral / Índice de secciones -->
+      <aside
+        id="sidebar-nav"
+        class="fixed top-16 left-0 z-50 h-[calc(100vh-4rem)] w-72 -translate-x-full overflow-y-auto border-r border-white/10 bg-[#0e1118] p-5 transition-transform duration-200 lg:static lg:top-20 lg:z-auto lg:col-span-4 xl:col-span-3 lg:h-auto lg:w-auto lg:translate-x-0 lg:rounded-2xl lg:border lg:bg-[#11151f]/80 lg:p-5 lg:self-start lg:sticky"
+      >
+        <div class="flex items-center justify-between mb-3 lg:hidden">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Índice de secciones</span>
+          <button
+            id="close-menu-btn"
+            type="button"
+            aria-label="Cerrar índice"
+            class="rounded-lg p-1.5 text-slate-400 hover:bg-white/10 hover:text-white cursor-pointer"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Buscador rápido en la política -->
+        <div class="mb-4">
+          <label for="privacy-search" class="sr-only">Buscar en la política de privacidad</label>
+          <div class="relative">
+            <svg class="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+            </svg>
+            <input
+              id="privacy-search"
+              type="search"
+              placeholder="Buscar tema, comando o dato..."
+              class="w-full rounded-xl border border-white/10 bg-[#0b0d12] py-2 pr-3 pl-9 text-xs sm:text-sm text-white placeholder-slate-500 focus:border-[#e53935] focus:outline-none transition"
+            />
+          </div>
+        </div>
+
+        <p class="hidden lg:block text-[11px] font-bold uppercase tracking-wider text-slate-400 px-3 mb-2">
+          Contenido del documento
+        </p>
+
+        <nav id="toc-list" aria-label="Secciones de Política de Privacidad" class="space-y-1">
+          <a href="#seccion-1" data-section="seccion-1" class="nav-link active flex items-start gap-2.5 rounded-xl border-l-2 border-transparent px-3 py-2.5 text-sm text-slate-300 hover:bg-white/5 hover:text-white transition">
+            <span class="font-semibold text-[#ff6b68]">1.</span>
+            <span>Alcance y principios de privacidad de Rose</span>
+          </a>
+          <a href="#seccion-2" data-section="seccion-2" class="nav-link flex items-start gap-2.5 rounded-xl border-l-2 border-transparent px-3 py-2.5 text-sm text-slate-300 hover:bg-white/5 hover:text-white transition">
+            <span class="font-semibold text-[#ff6b68]">2.</span>
+            <span>Datos procesados en memoria y qué no se recolecta</span>
+          </a>
+          <a href="#seccion-3" data-section="seccion-3" class="nav-link flex items-start gap-2.5 rounded-xl border-l-2 border-transparent px-3 py-2.5 text-sm text-slate-300 hover:bg-white/5 hover:text-white transition">
+            <span class="font-semibold text-[#ff6b68]">3.</span>
+            <span>Canales temporales de tickets, topic y cierre</span>
+          </a>
+          <a href="#seccion-4" data-section="seccion-4" class="nav-link flex items-start gap-2.5 rounded-xl border-l-2 border-transparent px-3 py-2.5 text-sm text-slate-300 hover:bg-white/5 hover:text-white transition">
+            <span class="font-semibold text-[#ff6b68]">4.</span>
+            <span>Finalidad del tratamiento, base operativa y terceros</span>
+          </a>
+          <a href="#seccion-5" data-section="seccion-5" class="nav-link flex items-start gap-2.5 rounded-xl border-l-2 border-transparent px-3 py-2.5 text-sm text-slate-300 hover:bg-white/5 hover:text-white transition">
+            <span class="font-semibold text-[#ff6b68]">5.</span>
+            <span>Registros de hosting, retención y seguridad</span>
+          </a>
+          <a href="#seccion-6" data-section="seccion-6" class="nav-link flex items-start gap-2.5 rounded-xl border-l-2 border-transparent px-3 py-2.5 text-sm text-slate-300 hover:bg-white/5 hover:text-white transition">
+            <span class="font-semibold text-[#ff6b68]">6.</span>
+            <span>Derechos del usuario, cambios y contacto</span>
+          </a>
+        </nav>
+
+        <!-- Tarjeta lateral de resumen técnico -->
+        <div class="mt-6 rounded-xl border border-[#e53935]/25 bg-[#e53935]/10 p-3.5 text-xs leading-relaxed text-slate-300">
+          <p class="font-semibold text-white mb-1 flex items-center gap-1.5">
+            <span>🛡️</span>
+            <span>Resumen técnico</span>
+          </p>
+          <p>
+            Rose utiliza únicamente <code class="text-[#ff8a87]">GatewayIntentBits.Guilds</code>, no mantiene una base de datos externa y no lee mensajes privados ni contraseñas.
+          </p>
+        </div>
+      </aside>
+
+      <!-- Cuerpo principal de la Política de Privacidad -->
+      <main class="lg:col-span-8 xl:col-span-9 space-y-8">
+
+        <!-- Mensaje si el filtro de búsqueda no encuentra coincidencias -->
+        <div id="no-results-box" class="hidden rounded-2xl border border-white/10 bg-[#11151f] p-8 text-center">
+          <p class="text-base font-semibold text-white">No se encontraron secciones que coincidan con tu búsqueda</p>
+          <p class="mt-1 text-sm text-slate-400">Probá con términos como <span class="text-[#ff7976]">memoria</span>, <span class="text-[#ff7976]">topic</span>, <span class="text-[#ff7976]">fichaje</span>, <span class="text-[#ff7976]">anotacion</span>, <span class="text-[#ff7976]">logs</span> o <span class="text-[#ff7976]">derechos</span>.</p>
+          <button
+            id="clear-search-btn"
+            type="button"
+            class="mt-4 rounded-xl bg-[#e53935] px-4 py-2 text-sm font-medium text-white hover:bg-[#c62828] transition cursor-pointer"
+          >
+            Restablecer filtro
+          </button>
+        </div>
+
+        <!-- SECCIÓN 1 -->
+        <article id="seccion-1" data-searchable class="rounded-2xl border border-white/10 bg-[#11151f] p-6 sm:p-8 shadow-lg">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#e53935]/15 border border-[#e53935]/35 text-sm font-bold text-[#ff7976]">
+              1
+            </span>
+            <h2 class="text-xl font-bold text-white sm:text-2xl">
+              Alcance y principios de privacidad de Rose
+            </h2>
+          </div>
+
+          <div class="space-y-4 text-sm sm:text-base leading-relaxed text-slate-300">
+            <p>
+              Esta Política de Privacidad aplica al bot de Discord <strong class="text-white">Rose</strong> (<strong class="text-white">Rose League Bot</strong>) cuando es instalado o utilizado dentro de un servidor de Discord. Rose está diseñado bajo un principio de minimización de datos: opera únicamente con el intent <code class="rounded bg-white/10 px-1.5 py-0.5 text-xs sm:text-sm text-[#ff8a87]">GatewayIntentBits.Guilds</code> y responde a las interacciones explícitas que realizan los miembros y administradores del servidor.
+            </p>
+            <p>
+              A diferencia de otros bots complejos que registran historial de conversaciones o mantienen perfiles de usuario en bases de datos externas, Rose <strong class="text-white">no utiliza base de datos persistente</strong> propia para almacenar historiales de usuarios ni contenidos de mensajes de la comunidad.
+            </p>
+          </div>
+        </article>
+
+        <!-- SECCIÓN 2 -->
+        <article id="seccion-2" data-searchable class="rounded-2xl border border-white/10 bg-[#11151f] p-6 sm:p-8 shadow-lg">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#e53935]/15 border border-[#e53935]/35 text-sm font-bold text-[#ff7976]">
+              2
+            </span>
+            <h2 class="text-xl font-bold text-white sm:text-2xl">
+              Datos procesados en memoria y qué no se recolecta
+            </h2>
+          </div>
+
+          <div class="space-y-4 text-sm sm:text-base leading-relaxed text-slate-300">
+            <p>
+              Cuando interactuás con Rose, el bot procesa de forma <strong class="text-white">temporal en memoria</strong> únicamente los identificadores y parámetros necesarios para ejecutar la acción solicitada en el servidor de Discord:
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+              <div class="rounded-xl border border-white/10 bg-[#0c0f16] p-4">
+                <h3 class="font-semibold text-white flex items-center gap-2 mb-1.5">
+                  <span>⚡</span>
+                  <span>Identificadores y opciones de interacción</span>
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  Se leen en tiempo de ejecución el <strong class="text-white">ID de usuario</strong> y nombre de usuario (para normalizar el nombre del canal de ticket y verificar permisos), el <strong class="text-white">ID del servidor (guild)</strong>, los <strong class="text-white">IDs de canales y categorías</strong>, y los <strong class="text-white">IDs y nombres de roles</strong> al usar comandos o botones como <code class="text-xs text-[#ff8a87]">/setup</code>, <code class="text-xs text-[#ff8a87]">/fichaje</code>, <code class="text-xs text-[#ff8a87]">/demand</code>, <code class="text-xs text-[#ff8a87]">/anotacion</code>, <code class="text-xs text-[#ff8a87]">/claim</code>, <code class="text-xs text-[#ff8a87]">/cerrar</code>, <code class="text-xs text-[#ff8a87]">/ping</code> o al aceptar/rechazar fichajes.
+                </p>
+              </div>
+
+              <div class="rounded-xl border border-white/10 bg-[#0c0f16] p-4">
+                <h3 class="font-semibold text-white flex items-center gap-2 mb-1.5">
+                  <span>🚫</span>
+                  <span>Datos que Rose NO recolecta ni almacena</span>
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  Rose <strong class="text-white">no recolecta mensajes privados (DMs)</strong>, no lee ni archiva el contenido general de los chats del servidor (al no habilitar intents de contenido de mensajes), no solicita ni guarda <strong class="text-white">contraseñas</strong>, tokens de terceros, datos financieros ni información sensible fuera de Discord, y no mantiene una base de datos persistente.
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SECCIÓN 3 -->
+        <article id="seccion-3" data-searchable class="rounded-2xl border border-white/10 bg-[#11151f] p-6 sm:p-8 shadow-lg">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#e53935]/15 border border-[#e53935]/35 text-sm font-bold text-[#ff7976]">
+              3
+            </span>
+            <h2 class="text-xl font-bold text-white sm:text-2xl">
+              Canales temporales de tickets, topic y cierre
+            </h2>
+          </div>
+
+          <div class="space-y-4 text-sm sm:text-base leading-relaxed text-slate-300">
+            <p>
+              Cuando un usuario selecciona una categoría (<strong class="text-white">Ser Staff</strong>, <strong class="text-white">Ser DT</strong> o <strong class="text-white">Ayuda</strong>) en el panel publicado con <code class="rounded bg-white/10 px-1.5 py-0.5 text-xs sm:text-sm text-[#ff8a87]">/setup</code>, Rose crea un canal de texto privado dentro de la categoría de tickets del servidor y establece en el campo <code class="rounded bg-white/10 px-1.5 py-0.5 text-xs sm:text-sm text-[#ff8a87]">topic</code> del canal un metadato técnico con el formato <code class="rounded bg-white/10 px-1.5 py-0.5 text-xs sm:text-sm text-[#ff8a87]">rose-ticket:&lt;id_creador&gt;:&lt;id_reclamante_o_sin-reclamar&gt;</code>.
+            </p>
+            <ul class="list-disc pl-5 space-y-2 text-slate-300">
+              <li>
+                <strong class="text-white">Control de acceso y reclamo:</strong> El <code class="rounded bg-white/10 px-1.5 py-0.5 text-xs text-[#ff8a87]">topic</code> permite identificar quién abrió el ticket para evitar duplicados y, cuando un miembro autorizado reclama el ticket (mediante el botón o <code class="rounded bg-white/10 px-1.5 py-0.5 text-xs text-[#ff8a87]">/claim</code>), registra el <strong class="text-white">ID de usuario de quien lo reclamó</strong> y ajusta los permisos del canal.
+              </li>
+              <li>
+                <strong class="text-white">Ciclo de vida y eliminación:</strong> Estos identificadores residen en el <code class="rounded bg-white/10 px-1.5 py-0.5 text-xs text-[#ff8a87]">topic</code> del canal de Discord únicamente mientras el ticket exista. Al cerrarse el ticket (mediante el botón o <code class="rounded bg-white/10 px-1.5 py-0.5 text-xs text-[#ff8a87]">/cerrar</code>), el bot avisa del cierre y <strong class="text-white">elimina el canal tras unos segundos</strong>, con lo que desaparecen el canal, su <code class="rounded bg-white/10 px-1.5 py-0.5 text-xs text-[#ff8a87]">topic</code> y los mensajes publicados dentro de él (salvo que Discord o algún miembro hayan conservado copias externas).
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- SECCIÓN 4 -->
+        <article id="seccion-4" data-searchable class="rounded-2xl border border-white/10 bg-[#11151f] p-6 sm:p-8 shadow-lg">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#e53935]/15 border border-[#e53935]/35 text-sm font-bold text-[#ff7976]">
+              4
+            </span>
+            <h2 class="text-xl font-bold text-white sm:text-2xl">
+              Finalidad del tratamiento, base operativa y terceros
+            </h2>
+          </div>
+
+          <div class="space-y-4 text-sm sm:text-base leading-relaxed text-slate-300">
+            <p>
+              La información procesada temporalmente por Rose se utiliza de forma exclusiva para prestar las funcionalidades solicitadas en el servidor: atender solicitudes de staff, DT o ayuda; gestionar ofertas de fichajes y asignación o retiro de roles de equipo; publicar marcadores y resultados de partidos (<code class="rounded bg-white/10 px-1.5 py-0.5 text-xs sm:text-sm text-[#ff8a87]">/anotacion</code>); y comprobar la respuesta del servicio (<code class="rounded bg-white/10 px-1.5 py-0.5 text-xs sm:text-sm text-[#ff8a87]">/ping</code>).
+            </p>
+            <p>
+              Rose <strong class="text-white">no vende, alquila ni comercializa</strong> datos de usuarios con terceros con fines publicitarios. No obstante, el funcionamiento del bot se apoya en la infraestructura de <strong class="text-white">Discord</strong> (a través de su API y Gateway) y en el <strong class="text-white">proveedor de hosting</strong> donde se ejecuta el proceso de Node.js, los cuales tratan los datos de red y comunicación conforme a sus propias políticas y configuraciones operativas.
+            </p>
+          </div>
+        </article>
+
+        <!-- SECCIÓN 5 -->
+        <article id="seccion-5" data-searchable class="rounded-2xl border border-white/10 bg-[#11151f] p-6 sm:p-8 shadow-lg">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#e53935]/15 border border-[#e53935]/35 text-sm font-bold text-[#ff7976]">
+              5
+            </span>
+            <h2 class="text-xl font-bold text-white sm:text-2xl">
+              Registros de hosting, retención y seguridad
+            </h2>
+          </div>
+
+          <div class="space-y-4 text-sm sm:text-base leading-relaxed text-slate-300">
+            <p>
+              Durante la ejecución del bot, el entorno de <strong class="text-white">hosting</strong> puede generar registros técnicos en consola (<code class="rounded bg-white/10 px-1.5 py-0.5 text-xs sm:text-sm text-[#ff8a87]">console.log</code> / <code class="rounded bg-white/10 px-1.5 py-0.5 text-xs sm:text-sm text-[#ff8a87]">console.error</code>), tales como el estado de conexión del bot, la cantidad de servidores conectados, los comandos registrados al iniciar y avisos de error ante fallos o permisos faltantes (por ejemplo, al eliminar un ticket o ejecutar un comando).
+            </p>
+            <p>
+              La retención de esos registros de consola depende de la configuración de rotación o retención del servidor o plataforma de hosting donde corra Rose. Las credenciales sensibles del bot (como el token de Discord y el ID de aplicación) se gestionan mediante variables de entorno en el servidor y no se exponen intencionalmente en esta web. Aunque se aplican verificaciones de permisos y validaciones en el código para reducir errores, ningún sistema de transmisión o alojamiento en internet es infalible al cien por ciento.
+            </p>
+          </div>
+        </article>
+
+        <!-- SECCIÓN 6 -->
+        <article id="seccion-6" data-searchable class="rounded-2xl border border-white/10 bg-[#11151f] p-6 sm:p-8 shadow-lg">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#e53935]/15 border border-[#e53935]/35 text-sm font-bold text-[#ff7976]">
+              6
+            </span>
+            <h2 class="text-xl font-bold text-white sm:text-2xl">
+              Derechos del usuario, cambios y contacto
+            </h2>
+          </div>
+
+          <div class="space-y-4 text-sm sm:text-base leading-relaxed text-slate-300">
+            <p>
+              Dado que Rose no almacena perfiles persistentes ni historiales de mensajes en una base de datos propia, podés limitar tu interacción simplemente evitando usar los comandos o botones del bot, cerrando tus tickets cuando correspondan o solicitando a los administradores del servidor que retiren el bot o ajusten sus permisos. Para cuestiones vinculadas a tu cuenta o datos de plataforma en Discord, también podés consultar las opciones de privacidad directamente en Discord.
+            </p>
+            <p>
+              Podemos actualizar esta Política de Privacidad cuando cambien las funciones de Rose o los requisitos operativos del proyecto, actualizando la fecha de <strong class="text-white">Última actualización</strong> en la cabecera. Para consultas sobre privacidad o soporte de <strong class="text-white">Rose League</strong>, podés abrir un ticket en la categoría <strong class="text-white">Ayuda</strong> mediante <code class="rounded bg-white/10 px-1.5 py-0.5 text-xs sm:text-sm text-[#ff8a87]">/setup</code> en el servidor correspondiente o contactar a los administradores de la liga.
+            </p>
+          </div>
+        </article>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Pie de página -->
+  <footer class="border-t border-white/10 bg-[#090b0f] mt-12">
+    <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-400">
+      <div class="flex items-center gap-2.5">
+        <span class="text-base">🌹</span>
+        <span><strong class="text-slate-200 font-semibold">Rose</strong> (Rose League Bot) — Política de Privacidad</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-5">
+        <a href="index.html" class="hover:text-white transition">Términos y Condiciones</a>
+        <a href="#seccion-2" class="hover:text-white transition">Datos y memoria</a>
+        <a href="#seccion-3" class="hover:text-white transition">Tickets</a>
+        <a href="#seccion-6" class="hover:text-white transition">Contacto</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Notificación flotante (reemplazo seguro de alert) -->
+  <div
+    id="toast-box"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none fixed bottom-5 right-5 z-50 translate-y-4 opacity-0 rounded-xl border border-[#e53935]/40 bg-[#151924] px-4 py-3 text-xs sm:text-sm font-medium text-white shadow-xl"
+  >
+    Enlace copiado al portapapeles.
+  </div>
+
+  <script>
+    // ==========================================
+    // 🌹 LÓGICA INTERACTIVA DE PRIVACIDAD
+    // ==========================================
+
+    (function () {
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const closeMenuBtn = document.getElementById('close-menu-btn');
+      const sidebarNav = document.getElementById('sidebar-nav');
+      const backdrop = document.getElementById('mobile-drawer-backdrop');
+      const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+      const articles = Array.from(document.querySelectorAll('article[data-searchable]'));
+      const searchInput = document.getElementById('privacy-search');
+      const clearSearchBtn = document.getElementById('clear-search-btn');
+      const noResultsBox = document.getElementById('no-results-box');
+      const copyLinkBtn = document.getElementById('copy-link-btn');
+      const printBtn = document.getElementById('print-btn');
+      const toastBox = document.getElementById('toast-box');
+
+      let toastTimeout = null;
+
+      /**
+       * Muestra un mensaje flotante temporal sin bloquear la interfaz.
+       */
+      function showToast(message) {
+        if (!toastBox) return;
+        toastBox.textContent = message;
+        toastBox.classList.remove('translate-y-4', 'opacity-0');
+        toastBox.classList.add('translate-y-0', 'opacity-100');
+
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toastBox.classList.remove('translate-y-0', 'opacity-100');
+          toastBox.classList.add('translate-y-4', 'opacity-0');
+        }, 2600);
+      }
+
+      /**
+       * Abre o cierra el menú lateral en dispositivos móviles.
+       */
+      function setMobileMenuOpen(isOpen) {
+        if (!sidebarNav || !backdrop) return;
+        if (isOpen) {
+          sidebarNav.classList.remove('-translate-x-full');
+          backdrop.classList.remove('hidden');
+          document.body.classList.add('overflow-hidden', 'lg:overflow-auto');
+        } else {
+          sidebarNav.classList.add('-translate-x-full');
+          backdrop.classList.add('hidden');
+          document.body.classList.remove('overflow-hidden', 'lg:overflow-auto');
+        }
+      }
+
+      mobileMenuBtn?.addEventListener('click', () => setMobileMenuOpen(true));
+      closeMenuBtn?.addEventListener('click', () => setMobileMenuOpen(false));
+      backdrop?.addEventListener('click', () => setMobileMenuOpen(false));
+
+      // Cerrar menú móvil al seleccionar una sección
+      navLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          if (window.innerWidth < 1024) {
+            setMobileMenuOpen(false);
+          }
+        });
+      });
+
+      /**
+       * Resalta automáticamente la sección visible en la barra lateral.
+       */
+      function updateActiveSection() {
+        const scrollPosition = window.scrollY + 140;
+        let currentId = articles[0]?.id || 'seccion-1';
+
+        for (const article of articles) {
+          if (article.classList.contains('hidden')) continue;
+          const top = article.offsetTop;
+          if (scrollPosition >= top) {
+            currentId = article.id;
+          }
+        }
+
+        navLinks.forEach((link) => {
+          const isMatch = link.getAttribute('data-section') === currentId;
+          link.classList.toggle('active', isMatch);
+        });
+      }
+
+      window.addEventListener('scroll', updateActiveSection, { passive: true });
+      window.addEventListener('resize', () => {
+        if (window.innerWidth >= 1024) {
+          setMobileMenuOpen(false);
+        }
+        updateActiveSection();
+      });
+
+      /**
+       * Filtra las secciones según el texto ingresado en el buscador.
+       */
+      function handleSearchFilter() {
+        const query = (searchInput?.value || '').trim().toLowerCase();
+        let visibleCount = 0;
+
+        articles.forEach((article) => {
+          const text = article.textContent.toLowerCase();
+          const matches = !query || text.includes(query);
+          article.classList.toggle('hidden', !matches);
+          if (matches) visibleCount += 1;
+
+          const matchingLink = navLinks.find((l) => l.getAttribute('data-section') === article.id);
+          if (matchingLink) {
+            matchingLink.classList.toggle('opacity-40', !matches);
+          }
+        });
+
+        if (noResultsBox) {
+          noResultsBox.classList.toggle('hidden', visibleCount > 0);
+        }
+
+        updateActiveSection();
+      }
+
+      searchInput?.addEventListener('input', handleSearchFilter);
+      clearSearchBtn?.addEventListener('click', () => {
+        if (searchInput) {
+          searchInput.value = '';
+          handleSearchFilter();
+          searchInput.focus();
+        }
+      });
+
+      /**
+       * Copia la URL actual al portapapeles con fallback para iFrame.
+       */
+      copyLinkBtn?.addEventListener('click', () => {
+        const urlToCopy = window.location.href;
+        try {
+          const tempInput = document.createElement('input');
+          tempInput.value = urlToCopy;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          const copied = document.execCommand('copy');
+          document.body.removeChild(tempInput);
+
+          if (copied) {
+            showToast('Enlace copiado al portapapeles.');
+          } else {
+            showToast('No se pudo copiar automáticamente el enlace.');
+          }
+        } catch (err) {
+          showToast('No se pudo copiar el enlace.');
+        }
+      });
+
+      /**
+       * Abre el diálogo de impresión del navegador.
+       */
+      printBtn?.addEventListener('click', () => {
+        window.print();
+      });
+
+      updateActiveSection();
+    })();
+  </script>
+</body>
+</html>
